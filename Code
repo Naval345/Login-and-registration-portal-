@@ -1,0 +1,168 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+// Registration Function
+void registration()
+{
+    string name, username, password, email;
+
+    cout << "\n===== STUDENT REGISTRATION =====\n";
+
+    cout << "Enter Your Name: ";
+    getline(cin, name);
+
+    cout << "Enter Username: ";
+    getline(cin, username);
+
+    cout << "Enter Password: ";
+    getline(cin, password);
+
+    cout << "Enter Email: ";
+    getline(cin, email);
+
+    ofstream file("students.txt", ios::app);
+
+    file << username << endl;
+    file << password << endl;
+    file << name << endl;
+    file << email << endl;
+
+    file.close();
+
+    cout << "\nRegistration Successful!\n";
+}
+
+// Login Function
+void login()
+{
+    string username, password;
+    string u, p, name, email;
+    bool found = false;
+
+    cout << "\n===== STUDENT LOGIN =====\n";
+
+    cout << "Enter Username: ";
+    getline(cin, username);
+
+    cout << "Enter Password: ";
+    getline(cin, password);
+
+    ifstream file("students.txt");
+
+    while (getline(file, u))
+    {
+        if (!getline(file, p)) break;
+        if (!getline(file, name)) break;
+        if (!getline(file, email)) break;
+
+        if (username == u && password == p)
+        {
+            found = true;
+            break;
+        }
+    }
+
+    file.close();
+
+    if (found)
+    {
+        cout << "\nLogin Successful!\n";
+        cout << "\n===== STUDENT PROFILE =====\n";
+        cout << "Name: " << name << endl;
+        cout << "Username: " << u << endl;
+        cout << "Email: " << email << endl;
+    }
+    else
+    {
+        cout << "\nInvalid Username or Password!\n";
+    }
+}
+
+// Forgot Password Function
+void forgotPassword()
+{
+    string username, u, p, name, email;
+    bool found = false;
+
+    cout << "\n===== FORGOT PASSWORD =====\n";
+
+    cout << "Enter Your Username: ";
+    getline(cin, username);
+
+    ifstream file("students.txt");
+
+    while (getline(file, u))
+    {
+        if (!getline(file, p)) break;
+        if (!getline(file, name)) break;
+        if (!getline(file, email)) break;
+
+        if (username == u)
+        {
+            found = true;
+            break;
+        }
+    }
+
+    file.close();
+
+    if (found)
+    {
+        cout << "\nAccount Found!\n";
+        cout << "Your Password is: " << p << endl;
+    }
+    else
+    {
+        cout << "\nUsername Not Found!\n";
+    }
+}
+
+// Main Function
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "\n================================\n";
+        cout << " STUDENT REGISTRATION PORTAL\n";
+        cout << "================================\n";
+
+        cout << "1. Student Registration\n";
+        cout << "2. Student Login\n";
+        cout << "3. Forgot Password\n";
+        cout << "4. Exit\n";
+
+        cout << "\nEnter Your Choice: ";
+
+        cin >> choice;
+        cin.ignore();
+
+        switch (choice)
+        {
+            case 1:
+                registration();
+                break;
+
+            case 2:
+                login();
+                break;
+
+            case 3:
+                forgotPassword();
+                break;
+
+            case 4:
+                cout << "\nThank You for Using Portal!\n";
+                break;
+
+            default:
+                cout << "\nInvalid Choice! Try Again.\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
